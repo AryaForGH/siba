@@ -1,0 +1,87 @@
+:root{
+    --blue: #4175ee;
+    --blue-dark: #87CEEB;
+    --bg: #ffffff;
+    --text: #222;
+}
+
+/* Basic */
+html,body{
+    height:100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Orange text utility */
+.text-orange{ color: var(--blue) !important; }
+.text-orange-dark{ color: var(--blue-dark) !important; }
+
+/* Navbar */
+.navbar{
+    background: transparent;
+}
+.nav-link{
+    color: var(--blue) !important;
+    font-weight: 600;
+}
+.nav-link:hover{
+    color: var(--blue-dark) !important;
+}
+.navbar-brand{
+    color: var(--blue) !important;
+}
+
+/* Footer */
+footer{
+    background: transparent;
+}
+
+/* Card style */
+.card{
+    border-radius: .6rem;
+    border: 1px solid #f0f0f0;
+}
+
+/* Orange outline button */
+.btn-outline-orange{
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    background: transparent;
+    font-weight: 600;
+}
+.btn-outline-orange:hover,
+.btn-outline-orange:focus{
+    background: var(--blue);
+    color: #fff;
+    box-shadow: none;
+}
+
+/* Form elements */
+.form-control:focus{
+    border-color: var(--blue);
+    box-shadow: 0 0 0 .1rem rgba(255,106,0,0.12);
+}
+
+/* small responsive tweak for navbar-toggler icon color on white bg */
+.navbar .navbar-toggler-icon{
+    filter: invert(36%) sepia(93%) saturate(256%) hue-rotate(315deg) brightness(96%) contrast(92%);
+}
+
+@media print {
+    /* Sembunyikan semua elemen */
+    body * {
+        visibility: hidden;
+    }
+    /* Tampilkan hanya bagian tabel data bencana */
+    #print-area, #print-area * {
+        visibility: visible;
+    }
+    /* Pastikan tabel tetap di posisi awal halaman */
+    #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+}
